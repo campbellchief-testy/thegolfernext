@@ -31,7 +31,7 @@ export class Ball {
   strokes = 0;
   power = 0;
   held = false;
-  wet = false;
+  penalty = null;
   treeHit = false;
   bushHit = false;
   selectedClub = 0;
@@ -72,7 +72,7 @@ export class Ball {
     this.cancelCharge();
     this.previousX = this.x;
     this.strokes = Math.min(99, this.strokes + 1);
-    this.wet = false;
+    this.penalty = null;
     this.treeHit = false;
     this.bushHit = false;
     this.carryTarget = null;
@@ -93,7 +93,7 @@ export class Ball {
       horizontal += horizontal >> 3;
       vertical += 130;
       const limit = lie === 2 ? 60 : 100;
-      this.carryTarget = Math.max(0, Math.min(255, this.pixelX + limit * this.direction));
+      this.carryTarget = this.pixelX + limit * this.direction;
     } else {
       if (this.club === 0) {
         horizontal *= 2;
@@ -113,12 +113,12 @@ export class Ball {
     this.state = 'airborne';
   }
 
-  drop() {
-    this.impact('water');
+  drop(penalty) {
+    if (penalty === 'water') this.impact('water');
     this.strokes = Math.min(99, this.strokes + 1);
     this.x = this.previousX;
     this.snap();
-    this.wet = true;
+    this.penalty = penalty;
     this.aimAtFlag();
     this.state = 'ready';
   }
@@ -147,10 +147,8 @@ export class Ball {
       this.vx = 0;
       this.carryCapped = true;
     }
-    if (this.pixelX < 10 || this.pixelX >= 246) {
-      this.x = (this.vx < 0 ? 10 : 245) << 8;
-      this.snap();
-      this.stop();
+    if (this.pixelX < 0 || this.pixelX >= 256) {
+      this.drop('out-of-bounds');
       return;
     }
     if (this.state === 'rolling') {
@@ -174,7 +172,7 @@ export class Ball {
     this.snap();
     const lie = this.lie;
     if (lie === 4) {
-      this.drop();
+      this.drop('water');
       return;
     }
     const impact = this.vy & 0xffff;
@@ -209,7 +207,7 @@ export class Ball {
   roll() {
     const lie = this.lie;
     if (lie === 4) {
-      this.drop();
+      this.drop('water');
       return;
     }
     this.snap();
@@ -223,7 +221,9 @@ export class Ball {
       this.state = 'holed';
       return;
     }
-    const slope = (terrainHeight(this.hole, this.pixelX + 4) - terrainHeight(this.hole, this.pixelX - 4)) * 5;
+    const ahead = terrainHeight(this.hole, Math.min(255, this.pixelX + 4));
+    const behind = terrainHeight(this.hole, Math.max(0, this.pixelX - 4));
+    const slope = (ahead - behind) * 5;
     this.vx = this.carryCapped ? 0 : brake(this.vx + slope, drag[lie]) || brake(slope, drag[lie]);
     if (!this.vx) this.stop();
   }

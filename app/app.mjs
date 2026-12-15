@@ -148,7 +148,8 @@ function drawPlay() {
   pixelText(`WIND ${ball.hole.wind ? (ball.hole.wind > 0 ? '>' : '<') : '-'}   HOLE ${holeIndex + 1}`, 184, 33);
   pixelText(course.title, 8, 41, '#00ff00');
   pixelText(`CLUB ${clubs[ball.club]}`, 8, 49);
-  pixelText(ball.wet ? 'WATER! +1  BALL DROPPED' : ball.treeHit ? 'TREE HIT / BALL DROPPED' :
+  pixelText(ball.penalty === 'out-of-bounds' ? 'OUT OF BOUNDS +1' :
+    ball.penalty === 'water' ? 'WATER! +1  BALL DROPPED' : ball.treeHit ? 'TREE HIT / BALL DROPPED' :
     ball.bushHit ? 'BUSH HIT / BALL STOPPED' :
     `${ball.putt ? 'PUTT ' : 'PITCH'}   AIM ${ball.direction > 0 ? '>' : '<'}`, 8, 161, '#00ffff');
   pixelText(`LIE ${lieNames[ball.lie]}`, 120, 161, '#00ffff');
@@ -238,7 +239,8 @@ function describe() {
   byId('club').disabled = ball.putt || ball.state !== 'ready';
   updateSwing();
   const strokes = `${ball.strokes} ${ball.strokes === 1 ? 'stroke' : 'strokes'}`;
-  status.textContent = ball.wet ? `Water. One penalty stroke. Ball dropped. ${strokes}.` :
+  status.textContent = ball.penalty === 'out-of-bounds' ? `Out of bounds. One penalty stroke. Ball returned to its previous position. ${strokes}.` :
+    ball.penalty === 'water' ? `Water. One penalty stroke. Ball dropped. ${strokes}.` :
     ball.treeHit ? `Tree hit. Ball dropped beneath the canopy. ${strokes}.` :
     ball.bushHit ? `Bush hit. Ball stopped. ${strokes}.` :
     `Hole ${holeIndex + 1}, par ${ball.hole.par}. ${strokes}. ${lieNames[ball.lie]}. ${clubs[ball.club]}. Aim ${ball.direction < 0 ? 'left' : 'right'}.`;

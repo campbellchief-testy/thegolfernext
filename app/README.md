@@ -31,6 +31,8 @@ recommended; `server.mjs` is only needed for local development.
   automatically. Sand Wedge has a high arc with a 30-yard limit from sand
   and a 50-yard limit elsewhere.
 - Play over the low bushes on the Links. Water and sand show impact effects.
+- Water and shots that leave either side of the screen add one penalty stroke
+  and return the ball to where the shot was taken.
 - **N** advances from an intermediate scorecard. **R** restarts the current
   hole during play and starts a new round from the scorecard.
 - **Enter** on the final scorecard opens name entry. The leaderboard ranks
