@@ -1,5 +1,6 @@
 ; Each hole stores tee, cup, par, water height, signed wind, six terrain spans,
-; and a pointer to 33 surface-height samples. A zero-width span is unused.
+; a pointer to 33 surface-height samples, and two tree x coordinates.
+; A zero-width span or tree coordinate zero is unused.
 ; These are original side-view layouts inspired by the three course styles.
 
 course_links:
@@ -7,114 +8,141 @@ course_links:
         dw 1
         db 72,112,1, 128,152,2, 208,240,3, 112,128,4, 192,208,2, 0,0,0
         dw height_links_a
+        db 0,0,80            ; Trees, bush
         db 16,230,4,141        ; Hole 2
         dw 1
         db 24,40,1, 104,120,2, 192,208,2, 208,248,3, 56,72,4, 144,168,4
         dw height_links_b
+        db 0,0,128            ; Trees, bush
         db 16,236,5,145        ; Hole 3
         dw 1
         db 40,56,1, 72,88,2, 160,184,2, 208,248,3, 96,120,4, 184,192,4
         dw height_links_c
+        db 0,0,0            ; Trees, bush
         db 22,207,4,141        ; Hole 4
         dw -1
         db 32,56,1, 88,104,2, 152,176,2, 184,232,3, 112,128,4, 0,0,0
         dw height_links_d
+        db 176,0,136            ; Trees, bush
         db 18,227,5,145        ; Hole 5
         dw 1
         db 24,40,1, 88,112,2, 168,184,2, 200,240,3, 56,72,4, 128,144,4
         dw height_links_e
+        db 0,0,0            ; Trees, bush
         db 24,192,3,145        ; Hole 6
         dw -1
         db 128,144,1, 112,128,2, 144,160,2, 184,216,3, 80,104,4, 168,184,2
         dw height_links_f
+        db 0,0,64            ; Trees, bush
         db 20,226,4,144        ; Hole 7
         dw -1
         db 48,64,1, 72,88,2, 168,192,2, 200,240,3, 104,120,4, 144,152,4
         dw height_links_c
+        db 0,0,0            ; Trees, bush
         db 16,236,5,141        ; Hole 8
         dw 1
         db 40,64,1, 96,128,2, 184,208,2, 216,248,3, 64,80,4, 144,160,4
         dw height_links_d
+        db 208,0,176            ; Trees, bush
         db 18,223,4,145        ; Hole 9
         dw -1
         db 32,56,1, 88,112,2, 160,184,2, 200,240,3, 64,80,4, 128,144,4
         dw height_links_e
+        db 0,0,120            ; Trees, bush
 
 course_park:
         db 24,184,3,146        ; Hole 1
         dw 0
         db 72,96,1, 136,152,2, 160,224,3, 0,0,0, 0,0,0, 0,0,0
         dw height_links_f
-        db 22,224,4,146        ; Hole 2
-        dw 0
+        db 120,0,0            ; Trees, bush
+        db 20,231,4,146        ; Hole 2
+        dw -1
         db 88,112,1, 200,240,3, 120,136,2, 0,0,0, 0,0,0, 0,0,0
         dw height_park_down
+        db 172,0,0           ; Trees, bush
         db 18,213,4,146        ; Hole 3
         dw 0
         db 56,80,1, 152,168,2, 184,240,3, 0,0,0, 0,0,0, 0,0,0
         dw height_park_up
+        db 112,0,0            ; Trees, bush
         db 22,186,3,148        ; Hole 4
         dw 1
         db 112,128,1, 160,216,3, 224,248,2, 0,0,0, 0,0,0, 0,0,0
         dw height_park_valley
+        db 136,0,0            ; Trees, bush
         db 16,226,4,145        ; Hole 5
         dw 0
         db 48,72,1, 152,176,2, 200,248,3, 96,112,4, 0,0,0, 0,0,0
         dw height_links_e
+        db 0,0,0            ; Trees, bush
         db 22,193,3,145        ; Hole 6
         dw 0
         db 56,80,1, 168,224,3, 0,0,0, 0,0,0, 0,0,0, 0,0,0
         dw height_park_wood
+        db 128,224,0            ; Trees, bush
         db 24,231,4,144        ; Hole 7
         dw 0
         db 128,136,1, 184,200,2, 208,248,3, 112,128,2, 0,0,0, 0,0,0
         dw height_links_b
+        db 176,0,0            ; Trees, bush
         db 22,201,3,144        ; Hole 8
         dw -1
         db 48,64,1, 120,144,2, 168,232,3, 0,0,0, 0,0,0, 0,0,0
         dw height_links_d
+        db 152,0,0            ; Trees, bush
         db 20,224,4,145        ; Hole 9
         dw 0
         db 48,80,1, 160,176,2, 192,248,3, 0,0,0, 0,0,0, 0,0,0
         dw height_park_valley
+        db 0,0,0            ; Trees, bush
 
 course_old:
         db 18,211,4,144        ; Hole 1
         dw -1
         db 48,72,1, 88,120,2, 152,176,2, 176,248,3, 0,0,0, 0,0,0
         dw height_old_a
+        db 0,0,0            ; Trees, bush
         db 24,183,3,145        ; Hole 2
         dw 1
         db 48,64,1, 88,120,2, 128,152,2, 152,224,3, 224,248,2, 0,0,0
         dw height_old_b
+        db 0,0,0            ; Trees, bush
         db 16,227,5,145        ; Hole 3
         dw -1
         db 24,40,1, 64,96,2, 128,168,2, 176,248,3, 104,112,4, 0,0,0
         dw height_old_c
+        db 0,0,0            ; Trees, bush
         db 22,215,4,144        ; Hole 4
         dw 0
         db 48,64,1, 80,112,2, 136,168,2, 176,248,3, 0,0,0, 0,0,0
         dw height_old_d
+        db 0,0,0            ; Trees, bush
         db 22,205,3,144        ; Hole 5
         dw -1
         db 32,56,1, 72,104,2, 120,152,2, 192,248,3, 176,192,2, 0,0,0
         dw height_old_a
+        db 0,0,0            ; Trees, bush
         db 16,234,5,144        ; Hole 6
         dw 1
         db 40,64,1, 80,120,2, 144,176,2, 176,248,3, 0,0,0, 0,0,0
         dw height_old_b
+        db 0,0,0            ; Trees, bush
         db 20,220,4,145        ; Hole 7
         dw 0
         db 40,56,1, 72,104,2, 120,152,2, 160,248,3, 104,112,4, 0,0,0
         dw height_old_c
+        db 0,0,0            ; Trees, bush
         db 24,213,3,146        ; Hole 8
         dw -1
         db 48,64,1, 72,104,2, 112,144,2, 192,248,3, 176,192,2, 0,0,0
         dw height_old_d
+        db 0,0,0            ; Trees, bush
         db 20,231,4,145        ; Hole 9
         dw -1
         db 40,64,1, 88,128,2, 144,176,2, 176,248,3, 0,0,0, 0,0,0
         dw height_old_a
+        db 0,0,0            ; Trees, bush
 
 height_links_a:
         db 135,135,135,135,135,133,131,129

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101013">
+    <meta name="description" content="Play The Golfer Next, a silent ZX Spectrum-style golf game with three nine-hole courses.">
+    <title>The Golfer Next</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="cabinet" aria-labelledby="title">
+      <h1 id="title" class="sr-only">The Golfer Next</h1>
+      <div class="screen" id="screen" tabindex="-1" aria-label="Game screen">
+        <canvas id="game" width="256" height="192" aria-hidden="true"></canvas>
+        <div class="actions" id="actions" aria-label="Screen controls"></div>
+        <form class="name-form" id="name-form" hidden>
+          <label for="player-name">Name</label>
+          <input id="player-name" name="name" autocomplete="off" required>
+          <button type="submit">Save score</button>
+          <button type="button" id="cancel-name">Back</button>
+        </form>
+      </div>
+      <div class="cabinet-footer">
+        <p id="hints">Choose a course with <kbd>1</kbd>–<kbd>3</kbd> or open the leaderboard with <kbd>L</kbd>.</p>
+        <div class="play-controls" id="play-controls" hidden aria-label="Shot controls">
+          <button type="button" id="aim-left" aria-label="Aim left">Left <kbd>O</kbd></button>
+          <button type="button" id="aim-right" aria-label="Aim right">Right <kbd>P</kbd></button>
+          <button type="button" id="club" aria-label="Change club">Club <kbd>C</kbd></button>
+          <button type="button" id="swing" aria-label="Hit Ball. Hold and release Space.">Hit Ball <kbd>Space</kbd></button>
+          <button type="button" id="reset" aria-label="Reset hole">Reset <kbd>R</kbd></button>
+        </div>
+      </div>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

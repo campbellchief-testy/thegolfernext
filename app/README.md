@@ -1,0 +1,29 @@
+# The Golfer Next on the web
+
+A local browser port of the silent ZX Spectrum Next game. The three
+nine-hole courses, rival scores, and 3×5 font come from the assembly
+version. The browser simulates the same fixed-point shot and roll physics.
+
+Run `node server.mjs` from this folder and open
+[localhost:4173](http://127.0.0.1:4173/). No installation is needed.
+The server listens only on this computer. Pass a different port as the first
+argument if needed.
+
+- **1–3** select a course, **L** opens the leaderboard, and **M** returns home
+  from a scorecard or leaderboard.
+- **O/P** or **Left/Right** aim. Hold **Space** to charge and release to shoot.
+  The on-screen controls also work with a mouse or touch.
+- A shot that clips a tree canopy drops vertically. You can pitch out from
+  beneath that tree on the next shot.
+- Each hole starts with Driver. **C** cycles Driver, Wedge and Sand Wedge.
+  The green selects Putter
+  automatically. Sand Wedge has a high arc with a 30-yard limit from sand
+  and a 50-yard limit elsewhere.
+- Play over the low bushes on the Links. Water and sand show impact effects.
+- **N** advances from an intermediate scorecard. **R** restarts the current
+  hole during play and starts a new round from the scorecard.
+- **Enter** on the final scorecard opens name entry. The leaderboard ranks
+  completed rounds against par. Player scores are saved in this browser.
+
+Run `node sync-assets.mjs` from this folder after changing the original
+assembly data. It regenerates `data.mjs` from the parent GolfGame folder.

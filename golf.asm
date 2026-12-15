@@ -45,6 +45,8 @@ hole_offset:
         ret
 
 course_menu:
+        call hide_effect
+        call hide_foliage
         ld a,3
         ld (state),a
         call draw_ball
@@ -117,6 +119,7 @@ select_course:
         jp new_round
 
 restart:
+        call hide_effect
         ld a,$44
         call clear_display
         xor a
@@ -124,14 +127,22 @@ restart:
         ld (state),a
         ld (charge),a
         ld (charging),a
-        ld (leftward),a
         ld (water_notice),a
+        ld (tree_drop),a
+        ld (effect_timer),a
+        ld (club_key_down),a
+        ld (carry_limit),a
+        ld (carry_capped),a
+        ld (club),a          ; Start each hole with Driver.
         ld a,(tee_x)
         ld (ball_x+1),a
         xor a
         ld (ball_x),a
         call snap_to_ground
+        call aim_at_flag
         call draw_course
+        call draw_trees
+        call draw_bush
         call draw_header
         call draw_play_labels
         call draw_flag
@@ -162,6 +173,7 @@ clear_display:
 
 frame:
         halt
+        call tick_effect
         ld a,(state)
         cp 3
         jp z,scorecard_input
@@ -176,6 +188,7 @@ frame:
 
 ready:
         call read_direction ; The last aim before release determines the shot.
+        call read_club
         ld bc,$7ffe
         in a,(c)
         bit 0,a              ; SPACE.
@@ -225,12 +238,25 @@ set_direction:
         ld (hl),a
         jp draw_hud
 
+aim_at_flag:
+        ld a,(ball_x+1)
+        ld b,a
+        ld a,(cup_x)
+        cp b
+        ld a,0
+        adc a,a              ; Aim left only when the ball is past the flag.
+        ld (leftward),a
+        ret
+
 ; Positions and velocities are 8.8 fixed point. Screen y increases downwards.
 ; State 0 = ready, 1 = airborne, 2 = rolling, 3 = holed.
 strike:
         call add_stroke
         xor a
         ld (water_notice),a
+        ld (tree_drop),a
+        ld (carry_limit),a
+        ld (carry_capped),a
         ld hl,(ball_x)
         ld (previous_lie_x),hl
         ld a,(charge)
@@ -238,51 +264,11 @@ strike:
         ld h,0
         add hl,hl
         call on_green
-        jr z,putt
+        jp z,putt
         add hl,hl
         ld de,100
         add hl,de
-        push hl
-        call lie_for_ball
-        cp lie_rough
-        jr z,rough_launch
-        cp lie_bunker
-        jr nz,pitch_velocity
-        srl h
-        rr l
-        jr pitch_velocity
-rough_launch:
-        ld d,h
-        ld e,l
-        srl d
-        rr e
-        srl d
-        rr e
-        or a
-        sbc hl,de
-pitch_velocity:
-        ld a,(hole_par)
-        cp 4
-        jr c,apply_aim
-        srl h
-        rr l
-        cp 5
-        jr c,apply_aim
-        ld d,h
-        ld e,l
-        srl d
-        rr e
-        srl d
-        rr e
-        or a
-        sbc hl,de
-apply_aim:
-        call aim_velocity
-        pop hl
-        ld de,-10
-        add hl,de
-        call negate_hl
-        ld (velocity_y),hl
+        call launch_club
         ld a,1
         jr start_shot
 putt:
@@ -343,6 +329,7 @@ move_ball:
         ld hl,(ball_x)
         ld de,(velocity_x)
         add hl,de
+        call cap_carry
         ld a,h
         cp 10
         jp c,hit_edge
@@ -360,6 +347,10 @@ move_ball:
         add hl,de
         ld (ball_y),hl
         push hl
+        call check_obstacles
+        pop hl
+        jp c,drop_from_tree
+        push hl
         call ground_for_ball
         pop hl
         cp h
@@ -369,9 +360,13 @@ move_ball:
         cp lie_water
         jp z,water_drop
         cp lie_bunker
-        jr z,start_roll      ; Sand absorbs the bounce.
+        jr z,sand_landing
         cp lie_green
         jr z,start_roll      ; The green receives a pitch as a roll.
+        ld a,(tree_drop)
+        or a
+        jr nz,start_roll
+        call lie_for_ball
         ld de,230
         cp lie_rough
         jr nz,check_impact
@@ -389,7 +384,14 @@ check_impact:
         call negate_hl
         ld (velocity_y),hl
         ret
+sand_landing:
+        ld a,5
+        call start_effect
+        jr start_roll
 apply_wind:
+        ld a,(tree_drop)
+        or a
+        ret nz
         ld hl,(velocity_x)
         ld de,(wind_accel)  ; Signed 8.8 acceleration.
         add hl,de
@@ -399,6 +401,25 @@ start_roll:
         ld hl,(velocity_x)
         sra h
         rr l
+        ; Retain 1/2 of landing speed for Driver, 3/8 for Wedge, 1/4 for Sand Wedge.
+        ld a,(club)
+        or a
+        jr z,save_landing_roll
+        cp 2
+        jr z,sand_landing_roll
+        ld d,h
+        ld e,l
+        sra d
+        rr e
+        sra d
+        rr e
+        or a
+        sbc hl,de
+        jr save_landing_roll
+sand_landing_roll:
+        sra h
+        rr l
+save_landing_roll:
         ld (velocity_x),hl
         ld a,2
         ld (state),a
@@ -419,6 +440,8 @@ roll_ball:
         cp lie_water
         jp z,water_drop
         call snap_to_ground
+        call check_bush_roll
+        jp c,stop_ball
         ld hl,(velocity_x)
         bit 7,h
         call nz,negate_hl
@@ -436,6 +459,9 @@ roll_ball:
         cp 176
         jp c,hole_ball
 apply_friction:
+        ld a,(carry_capped)
+        or a
+        jp nz,stop_ball
         call lie_for_ball
         ld hl,roll_drag
         ld e,a
@@ -511,10 +537,24 @@ brake_zero:
         ret
 
 stop_ball:
+        ld a,(water_notice)
+        or a
+        jr nz,finish_stop
+        call lie_for_ball
+        cp lie_bunker
+        jr nz,finish_stop
+        ld a,2               ; Sand Wedge is the default for the next shot.
+        ld (club),a
+        ld a,5
+        call start_effect
+finish_stop:
         xor a
         ld (state),a
+        call aim_at_flag
         jp draw_hud
 water_drop:
+        ld a,2
+        call start_effect
         ; Replay from the pre-shot lie, including its subpixel position.
         call add_stroke
         ld hl,(previous_lie_x)
@@ -654,8 +694,16 @@ water_texture:
         ld a,c
         and 7
         cp 6
-        jr nc,next_column
-        jr plot_course_detail
+        call c,plot_course_pixel
+        inc b
+        inc b
+        inc b
+        ld a,c
+        add a,3
+        and 7
+        cp 5
+        jr c,plot_course_detail
+        jr next_column
 sand_texture:
         ld a,c
         and 1
@@ -668,7 +716,12 @@ sand_texture:
         ld a,c
         and 3
         cp 3
-        jr z,next_column
+        call nz,plot_course_pixel
+        inc b
+        inc b
+        ld a,c
+        and 3
+        jr nz,next_column
 plot_course_detail:
         call plot_course_pixel
 next_column:
@@ -711,6 +764,13 @@ init_sprites:
         otir
         ld hl,flag_pattern
         otir
+        ld hl,impact_patterns
+        ld a,6
+upload_impact_patterns:
+        otir
+        dec a
+        jr nz,upload_impact_patterns
+        call upload_foliage
         ld bc,$243b
         ld a,$4b
         out (c),a
@@ -902,6 +962,7 @@ wind_arrow_ready:
         jp print_compact
 
 draw_hud:
+        call draw_club
         ld a,(strokes)
         ld hl,score_digits
         call write_score_digits
@@ -924,6 +985,15 @@ draw_hud:
         or a
         ld hl,water_text
         jr nz,print_status
+        ld a,(tree_drop)
+        or a
+        ld hl,tree_text
+        jr z,shot_aim_text
+        cp 2
+        jr nz,print_status
+        ld hl,bush_text
+        jr print_status
+shot_aim_text:
         call on_green
         ld hl,pitch_text
         jr nz,set_aim
@@ -1055,6 +1125,7 @@ hide_flag:
 
 draw_scorecard:
         call hide_flag
+        call hide_foliage
         ld a,$47
         call clear_display
         call draw_header
@@ -1413,6 +1484,10 @@ paint_meter:
         djnz meter_cell
         ret
 
+        include "clubs.asm"
+        include "hazards.asm"
+        include "trees.asm"
+        include "foliage.asm"
         include "leaderboard.asm"
         include "courses.asm"
 course_choices:
@@ -1444,7 +1519,7 @@ next_text:      db "NEXT",0
 score_text:     db "PAR "
 par_digit:      db "3  SHOTS "
 score_digits:   db "00",0
-controls_text:  db "O/P AIM   HOLD SPACE TO SHOOT   R RESET",0
+controls_text:  db "O/P AIM   SPACE SHOOT   C CLUB   R RESET",0
 wind_text:      db "WIND "
 wind_arrow:     db ">"
                 db "   HOLE "
@@ -1454,6 +1529,8 @@ running_grade:  db "E   ",0
 pitch_text:     db "PITCH   AIM >           ",0
 putt_text:      db "PUTT    AIM >           ",0
 water_text:     db "WATER! +1  BALL DROPPED ",0
+tree_text:      db "TREE HIT / BALL DROPPED ",0
+bush_text:      db "BUSH HIT / BALL STOPPED ",0
 par_result:     db "PAR EVEN   ",0
 birdie_result:  db "BIRDIE -1  ",0
 eagle_result:   db "EAGLE -2   ",0
@@ -1571,4 +1648,6 @@ water_level:    db 0
 wind_accel:     dw 0
 terrain_spans:  defs 18,0
 heights:        dw 0
+tree_positions: defs 2,0
+bush_position:  db 0
 course_end:

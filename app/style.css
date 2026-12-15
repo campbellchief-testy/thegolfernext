@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+  --cyan: #55f4f4;
+  --case: #101013;
+  --line: #34343b;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  background: var(--case);
+  color: #eeeef3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+
+.cabinet {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, min(100%, 64rem, 120svh));
+  place-content: center;
+  justify-items: center;
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+}
+.screen, .cabinet-footer { width: 100%; }
+.screen {
+  position: relative;
+  background: #000;
+  outline: 1px solid var(--line);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.actions { position: absolute; inset: 0; pointer-events: none; }
+.hotspot {
+  position: absolute;
+  pointer-events: auto;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hotspot:hover, .hotspot:focus-visible {
+  outline: 1px solid var(--cyan);
+  background: #55f4f412;
+}
+.cabinet-footer {
+  min-height: 3.5rem;
+  padding-top: .8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem 1.5rem;
+}
+.cabinet-footer p { margin: 0; color: #c2c2cc; font-size: .875rem; line-height: 1.5; }
+kbd { color: var(--cyan); font: inherit; }
+.play-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
+.play-controls button, .name-form button {
+  min-height: 2.75rem;
+  padding: .45rem .6rem;
+  color: inherit;
+  background: #17171b;
+  border: 1px solid #55555e;
+  cursor: pointer;
+  font-size: .875rem;
+}
+button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.play-controls button:active, #swing.charging { color: #000; background: var(--cyan); }
+.play-controls button:disabled { opacity: .5; cursor: default; }
+#swing.charging kbd { color: #000; }
+#swing { touch-action: none; user-select: none; }
+.name-form {
+  position: absolute;
+  inset: 42% 9% auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  font-size: .875rem;
+  background: #000;
+}
+.name-form input {
+  min-height: 2.75rem;
+  width: 10rem;
+  max-width: 100%;
+  background: #0b0b0f;
+  color: var(--cyan);
+  border: 1px solid #55555e;
+  text-transform: uppercase;
+  padding: .45rem;
+  font-size: 1rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 38rem) {
+  .screen, .cabinet-footer { width: 100%; }
+  .name-form { position: static; padding: .6rem; }
+}

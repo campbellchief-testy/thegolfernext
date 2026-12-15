@@ -16,6 +16,11 @@ in Spectrum Next mode at 50 Hz. If the tape does not auto-start, type `LOAD ""`.
   including aiming back at the flag after an overshot putt.
 - The game switches to a putt when the ball comes to rest on the green. Slow
   the ball down to sink it at the flag.
+- Driver is selected at the start of each hole. **C** cycles Driver, Wedge
+  and Sand Wedge off the green. Driver flies low
+  and long. Wedge is the standard high approach and loses height and range
+  in sand. Sand Wedge has the highest arc and is limited to 30 yards from
+  sand or 50 yards elsewhere.
 - The wind arrow shows which way airborne shots drift. Rough shortens pitches and slows
   the roll. In the yellow bunker, the ball carries less and barely rolls.
 - If the ball lands or rolls into the blue water, add one penalty stroke
@@ -24,6 +29,9 @@ in Spectrum Next mode at 50 Hz. If the tape does not auto-start, type `LOAD ""`.
   landing area and leave room for the ball to bounce or roll.
 - Gravity speeds up downhill rolls. A ball that stalls on a steep uphill
   slope can roll back, while rough and sand grip the ball more strongly.
+- Shots that clip a tree canopy fall straight down. You can pitch out from
+  beneath that tree on the next shot.
+- Low shots can hit Links bushes. Water splashes and sand kicks up grains.
 - The cyan stretch is the green. The HUD shows the ball's lie before each shot.
 - The shot counter includes penalties. After each hole, the scorecard shows
   the strokes and score against par for each completed hole and for the round.
@@ -40,3 +48,6 @@ in Spectrum Next mode at 50 Hz. If the tape does not auto-start, type `LOAD ""`.
   memory until the tape is reloaded or the machine resets.
 
 Run `make` with `z80asm` and Node.js installed to rebuild the tape image.
+
+Run `node app/server.mjs` from this folder to play the local web version at
+[localhost:4173](http://127.0.0.1:4173/).
