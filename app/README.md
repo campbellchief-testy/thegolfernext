@@ -22,7 +22,8 @@ recommended; `server.mjs` is only needed for local development.
 - **1–3** select a course, **L** opens the leaderboard, and **M** returns home
   from a scorecard or leaderboard.
 - **O/P** or **Left/Right** aim. Hold **Space** to charge and release to shoot.
-  The on-screen controls also work with a mouse or touch.
+  On-screen, tap or click **Charge** to start filling the power meter, then
+  **Hit Ball** to shoot at the power shown.
 - A shot that clips a tree canopy drops vertically. You can pitch out from
   beneath that tree on the next shot.
 - Each hole starts with Driver. **C** cycles Driver, Wedge and Sand Wedge.

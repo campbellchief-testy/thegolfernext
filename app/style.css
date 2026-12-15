@@ -65,12 +65,12 @@ kbd { color: var(--cyan); font: inherit; }
   border: 1px solid #55555e;
   cursor: pointer;
   font-size: .875rem;
+  touch-action: manipulation;
 }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
 .play-controls button:active, #swing.charging { color: #000; background: var(--cyan); }
 .play-controls button:disabled { opacity: .5; cursor: default; }
-#swing.charging kbd { color: #000; }
-#swing { touch-action: none; user-select: none; }
+#swing { min-width: 6rem; }
 .name-form {
   position: absolute;
   inset: 42% 9% auto;

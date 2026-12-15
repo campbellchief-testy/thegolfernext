@@ -23,7 +23,7 @@ const storeKey = 'golfer-next-leaderboard-v1';
 const maxNameLength = 12;
 let screen, course, ball, holeIndex, filter, scores, courseArt;
 let dirty = true;
-let pointer = null;
+let chargeInput = null;
 let entries = loadEntries();
 
 function allowedNameCharacters(value) {
@@ -241,6 +241,7 @@ function button(label, key, x, y, width, height) {
 function describe() {
   if (screen !== 'play') return;
   byId('club').disabled = ball.putt || ball.state !== 'ready';
+  updateSwing();
   const strokes = `${ball.strokes} ${ball.strokes === 1 ? 'stroke' : 'strokes'}`;
   status.textContent = ball.wet ? `Water. One penalty stroke. Ball dropped. ${strokes}.` :
     ball.treeHit ? `Tree hit. Ball dropped beneath the canopy. ${strokes}.` :
@@ -250,10 +251,10 @@ function describe() {
 
 function show(next) {
   screen = next;
+  chargeInput = null;
   actions.replaceChildren();
   controls.hidden = screen !== 'play';
   form.hidden = screen !== 'name';
-  swing.classList.remove('charging');
   const hints = byId('hints');
   if (screen === 'home') {
     courses.forEach((item, i) => button(item.title, String(item.id), 12, 68 + 32 * i, 225, 23));
@@ -261,7 +262,7 @@ function show(next) {
     hints.textContent = '1–3 Choose course · L Leaderboard';
     status.textContent = 'Choose a nine-hole course or open the leaderboard.';
   } else if (screen === 'play') {
-    hints.textContent = 'Hold Space to charge and release to hit the ball. O/P aim. C changes club.';
+    hints.textContent = 'Tap Charge, then tap Hit Ball at the power you want. With a keyboard, hold and release Space.';
     describe();
   } else if (screen === 'card') {
     const complete = scores.length === 9;
@@ -342,26 +343,34 @@ function navigate(key) {
   }
 }
 
-function charge() {
+function updateSwing() {
+  swing.textContent = ball.held ? 'Hit Ball' : 'Charge';
+  swing.classList.toggle('charging', ball.held);
+  swing.disabled = ball.state !== 'ready';
+}
+
+function charge(input) {
   if (screen !== 'play' || ball.state !== 'ready' || ball.held) return;
   ball.charge();
-  swing.classList.add('charging');
+  chargeInput = input;
+  updateSwing();
   dirty = true;
 }
 
 function release() {
   if (screen !== 'play' || !ball.held) return;
   ball.strike();
+  chargeInput = null;
   byId('club').disabled = true;
-  swing.classList.remove('charging');
+  updateSwing();
   dirty = true;
 }
 
 function cancel() {
-  pointer = null;
   if (screen === 'play' && ball.held) {
     ball.cancelCharge();
-    swing.classList.remove('charging');
+    chargeInput = null;
+    updateSwing();
     dirty = true;
   }
 }
@@ -373,17 +382,17 @@ document.addEventListener('keydown', (event) => {
     if (key === 'escape') show('card');
     return;
   }
-  if (event.target.closest('button') && (key === 'enter' || key === ' ')) return;
+  if (event.target.closest('button') && (key === 'enter' || (key === ' ' && event.target !== swing))) return;
   if (screen === 'play' && key === ' ') {
     event.preventDefault();
-    if (!event.repeat) charge();
+    if (!event.repeat) charge('space');
     return;
   }
   if (['arrowleft', 'arrowright'].includes(key) && screen === 'play') event.preventDefault();
   if (!event.repeat) navigate(key);
 });
 document.addEventListener('keyup', (event) => {
-  if (event.key === ' ' && pointer === null) release();
+  if (event.key === ' ' && chargeInput === 'space') release();
 });
 window.addEventListener('blur', cancel);
 for (const [id, key] of [['aim-left', 'o'], ['aim-right', 'p'], ['club', 'c']]) {
@@ -393,33 +402,10 @@ for (const [id, key] of [['aim-left', 'o'], ['aim-right', 'p'], ['club', 'c']]) 
   });
 }
 byId('reset').addEventListener('click', beginHole);
-swing.addEventListener('pointerdown', (event) => {
-  if (event.button !== 0 || pointer !== null || ball.held) return;
-  event.preventDefault();
-  pointer = event.pointerId;
-  swing.setPointerCapture(pointer);
-  charge();
+swing.addEventListener('click', () => {
+  if (chargeInput === 'button') release();
+  else charge('button');
 });
-swing.addEventListener('pointerup', (event) => {
-  if (pointer !== event.pointerId) return;
-  pointer = null;
-  release();
-});
-swing.addEventListener('pointercancel', cancel);
-swing.addEventListener('lostpointercapture', (event) => {
-  if (pointer === event.pointerId) cancel();
-});
-// Keyboard users can also focus the Hit Ball button.
-swing.addEventListener('keydown', (event) => {
-  if (event.key === ' ' || event.key === 'Enter') {
-    event.preventDefault();
-    if (!event.repeat) charge();
-  }
-});
-swing.addEventListener('keyup', (event) => {
-  if (event.key === ' ' || event.key === 'Enter') release();
-});
-swing.addEventListener('blur', cancel);
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
