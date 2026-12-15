@@ -30,6 +30,8 @@ recommended; `server.mjs` is only needed for local development.
   The green selects Putter
   automatically. Sand Wedge has a high arc with a 30-yard limit from sand
   and a 50-yard limit elsewhere.
+- A Sand Wedge at 95% power or more plugs into grass or sand and stops on
+  landing. A full-power Wedge spins back a little on the green.
 - Play over the low bushes on the Links. Water and sand show impact effects.
 - Water and shots that leave either side of the screen add one penalty stroke
   and return the ball to where the shot was taken.

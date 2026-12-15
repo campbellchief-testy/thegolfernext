@@ -29,6 +29,8 @@ in Spectrum Next mode at 50 Hz. If the tape does not auto-start, type `LOAD ""`.
   landing area and leave room for the ball to bounce or roll.
 - Gravity speeds up downhill rolls. A ball that stalls on a steep uphill
   slope can roll back, while rough and sand grip the ball more strongly.
+- A Sand Wedge at 95% power or more plugs into grass or sand and stops on
+  landing. A full-power Wedge spins back a little on the green.
 - Shots that clip a tree canopy fall straight down. You can pitch out from
   beneath that tree on the next shot.
 - Low shots can hit Links bushes. Water splashes and sand kicks up grains.

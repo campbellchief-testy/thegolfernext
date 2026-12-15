@@ -77,6 +77,8 @@ export class Ball {
     this.bushHit = false;
     this.carryTarget = null;
     this.carryCapped = false;
+    this.shotPower = power;
+    this.backspin = false;
     if (this.putt) {
       const doubled = power * 2;
       this.vx = (doubled - (doubled >> 3) + 52) * this.direction;
@@ -108,6 +110,7 @@ export class Ball {
     }
     if (this.hole.par >= 4) horizontal >>= 1;
     if (this.hole.par >= 5) horizontal -= horizontal >> 2;
+    if (this.club === 2) horizontal += Math.floor(horizontal / 10);
     this.vx = horizontal * this.direction;
     this.vy = 10 - vertical;
     this.state = 'airborne';
@@ -175,6 +178,19 @@ export class Ball {
       this.drop('water');
       return;
     }
+    if (!this.treeHit && !this.bushHit) {
+      if (this.selectedClub === 2 && this.shotPower >= 95 && lie !== 3) {
+        this.vx = 0;
+        this.stop();
+        return;
+      }
+      if (this.selectedClub === 1 && this.shotPower === 100 && lie === 3) {
+        this.vx = -104 * this.direction;
+        this.backspin = true;
+        this.state = 'rolling';
+        return;
+      }
+    }
     const impact = this.vy & 0xffff;
     if (lie === 2) this.impact('sand');
     if (lie === 2 || lie === 3 || this.treeHit || this.bushHit || impact < (lie === 1 ? 350 : 230)) {
@@ -223,7 +239,8 @@ export class Ball {
     }
     const ahead = terrainHeight(this.hole, Math.min(255, this.pixelX + 4));
     const behind = terrainHeight(this.hole, Math.max(0, this.pixelX - 4));
-    const slope = (ahead - behind) * 5;
+    // Landing spin gives a short reverse roll driven by friction alone.
+    const slope = this.backspin ? 0 : (ahead - behind) * 5;
     this.vx = this.carryCapped ? 0 : brake(this.vx + slope, drag[lie]) || brake(slope, drag[lie]);
     if (!this.vx) this.stop();
   }

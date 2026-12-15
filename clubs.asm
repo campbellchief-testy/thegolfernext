@@ -112,6 +112,9 @@ course_scale:
         ld a,(hole_par)
         cp 5
         call nc,three_quarters
+        ld a,(club)
+        cp 2
+        call z,boost_sand_speed
         call aim_velocity
         pop hl
         ld a,(club)
@@ -137,6 +140,22 @@ save_arc:
         add hl,de
         call negate_hl
         ld (velocity_y),hl
+        ret
+
+; Add one tenth of the scaled horizontal speed, rounded down.
+boost_sand_speed:
+        push hl
+        ld de,10
+        ld bc,0
+boost_sand_divide:
+        or a
+        sbc hl,de
+        jr c,boost_sand_add
+        inc bc
+        jr boost_sand_divide
+boost_sand_add:
+        pop hl
+        add hl,bc
         ret
 
 half_speed:

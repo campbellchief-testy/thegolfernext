@@ -257,9 +257,11 @@ strike:
         ld (tree_drop),a
         ld (carry_limit),a
         ld (carry_capped),a
+        ld (backspin),a
         ld hl,(ball_x)
         ld (previous_lie_x),hl
         ld a,(charge)
+        ld (shot_power),a
         ld l,a
         ld h,0
         add hl,hl
@@ -359,10 +361,22 @@ move_ball:
         call lie_for_ball
         cp lie_water
         jp z,water_drop
+        cp lie_green
+        jr z,green_landing
+        ld b,a
+        ld a,(tree_drop)
+        or a
+        jr nz,normal_landing
+        ld a,(club)
+        cp 2
+        jr nz,normal_landing
+        ld a,(shot_power)
+        cp 95
+        jp nc,stop_ball      ; A near-full Sand Wedge plugs off the green.
+normal_landing:
+        ld a,b
         cp lie_bunker
         jr z,sand_landing
-        cp lie_green
-        jr z,start_roll      ; The green receives a pitch as a roll.
         ld a,(tree_drop)
         or a
         jr nz,start_roll
@@ -388,6 +402,22 @@ sand_landing:
         ld a,5
         call start_effect
         jr start_roll
+green_landing:
+        ld a,(tree_drop)
+        or a
+        jr nz,start_roll
+        ld a,(club)
+        cp 1
+        jr nz,start_roll
+        ld a,(shot_power)
+        cp 100
+        jr nz,start_roll
+        ld hl,-104           ; Roll briefly opposite the original aim.
+        call aim_velocity
+        ld a,1
+        ld (backspin),a
+        ld hl,(velocity_x)
+        jr save_landing_roll
 apply_wind:
         ld a,(tree_drop)
         or a
@@ -469,7 +499,12 @@ apply_friction:
         add hl,de
         ld e,(hl)
         push de
+        ld a,(backspin)
+        or a
+        ld hl,0
+        jr nz,add_roll_velocity ; Backspin uses surface drag without gravity.
         call downhill_accel
+add_roll_velocity:
         push hl
         ld de,(velocity_x)
         add hl,de
@@ -1627,6 +1662,8 @@ velocity_x:     dw 0
 velocity_y:     dw 0
 state:          db 0
 charge:         db 0
+shot_power:     db 0
+backspin:       db 0
 charging:       db 0
 leftward:       db 0
 strokes:        db 0
