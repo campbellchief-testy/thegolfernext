@@ -51,3 +51,7 @@ Run `make` with `z80asm` and Node.js installed to rebuild the tape image.
 
 Run `node app/server.mjs` from this folder to play the local web version at
 [localhost:4173](http://127.0.0.1:4173/).
+
+To publish the web version at `https://lukesplace.online/golf/`, follow the
+[VPS deployment guide](app/deploy/README.md). It includes Nginx and Apache
+configuration snippets.

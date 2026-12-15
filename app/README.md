@@ -9,6 +9,16 @@ Run `node server.mjs` from this folder and open
 The server listens only on this computer. Pass a different port as the first
 argument if needed.
 
+## Deploy on a VPS
+
+The production app is static: deploy `index.html`, `style.css`, `app.mjs`,
+`data.mjs`, and `engine.mjs` to the web server. The relative asset URLs make it
+safe to host below a path such as `https://lukesplace.online/golf/`.
+
+Ready-to-use Nginx and Apache configurations, upload commands, and deployment
+checks are in [`deploy/README.md`](deploy/README.md). Static hosting is
+recommended; `server.mjs` is only needed for local development.
+
 - **1–3** select a course, **L** opens the leaderboard, and **M** returns home
   from a scorecard or leaderboard.
 - **O/P** or **Left/Right** aim. Hold **Space** to charge and release to shoot.
