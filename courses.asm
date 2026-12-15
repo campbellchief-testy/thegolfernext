@@ -214,13 +214,13 @@ height_park_wood:
         db 130,130,130,130,130,131,132,133
         db 133
 
-; A lower front lip lets a full Driver carry the water and hold the green.
+; A low front lip holds a full Driver, with a gentle rise to the cup.
 height_old_opening:
         db 136,136,136,136,136,137,139,140
         db 139,137,137,141,146,151,152,149
         db 145,141,141,144,145,142,139,139
-        db 134,134,134,134,134,134,134,134
-        db 135
+        db 139,139,139,138,138,138,138,138
+        db 139
 
 height_old_a:
         db 136,136,136,136,136,137,139,140
