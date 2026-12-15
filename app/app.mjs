@@ -192,8 +192,6 @@ function drawCard() {
   pixelText(totals.par, 60, 145);
   pixelText(totals.strokes, 88, 145);
   pixelText(toPar(totals.strokes - totals.par), 120, 145);
-  pixelText(scores.length === 9 ? 'ENTER SAVE SCORE   R NEW ROUND   M COURSES' :
-    'N NEXT HOLE   R RESTART ROUND   M COURSES', 24, 161, '#00ffff');
 }
 
 function drawLeaders() {
@@ -208,8 +206,6 @@ function drawLeaders() {
     pixelText(toPar(difference(entry)), 140, y);
     pixelText(shortNames[entry.course - 1], 168, y);
   });
-  pixelText('0 OVERALL   1 LINKS   2 PARKLAND   3 OLD COURSE', 16, 153);
-  pixelText('M HOME', 16, 169);
 }
 
 function draw() {
@@ -224,16 +220,15 @@ function draw() {
       pixelText(`${option.id}  ${option.title}`, 16, 73 + 32 * i);
       pixelText(option.detail, 24, 81 + 32 * i);
     });
-    pixelText('L  LEADERBOARD', 16, 169);
   }
 }
 
-function button(label, key, x, y, width, height) {
+function button(label, key) {
   const target = document.createElement('button');
-  target.className = 'hotspot';
   target.type = 'button';
-  target.setAttribute('aria-label', label);
-  target.style.cssText = `left:${x / 2.56}%;top:${y / 1.92}%;width:${width / 2.56}%;height:${height / 1.92}%`;
+  const shortcut = document.createElement('kbd');
+  shortcut.textContent = key === 'enter' ? 'Enter' : key.toUpperCase();
+  target.append(`${label} `, shortcut);
   target.addEventListener('click', () => navigate(key));
   actions.append(target);
 }
@@ -253,35 +248,30 @@ function show(next) {
   screen = next;
   chargeInput = null;
   actions.replaceChildren();
+  actions.hidden = screen === 'play' || screen === 'name';
   controls.hidden = screen !== 'play';
   form.hidden = screen !== 'name';
-  const hints = byId('hints');
+  byId('hints').hidden = screen !== 'play';
   if (screen === 'home') {
-    courses.forEach((item, i) => button(item.title, String(item.id), 12, 68 + 32 * i, 225, 23));
-    button('Leaderboard', 'l', 12, 164, 90, 15);
-    hints.textContent = '1–3 Choose course · L Leaderboard';
+    courses.forEach((item) => button(item.title, String(item.id)));
+    button('Leaderboard', 'l');
     status.textContent = 'Choose a nine-hole course or open the leaderboard.';
   } else if (screen === 'play') {
-    hints.textContent = 'Tap Charge, then tap Hit Ball at the power you want. With a keyboard, hold and release Space.';
     describe();
   } else if (screen === 'card') {
     const complete = scores.length === 9;
-    button(complete ? 'Enter name and save score' : 'Next hole', complete ? 'enter' : 'n', 20, 155, 73, 18);
-    button('New round', 'r', 94, 155, 59, 18);
-    button('Course menu', 'm', 154, 155, 58, 18);
+    button(complete ? 'Enter name' : 'Next hole', complete ? 'enter' : 'n');
+    button(complete ? 'New round' : 'Restart round', 'r');
+    button('Courses', 'm');
     const totals = roundTotals();
     status.textContent = `Scorecard. ${scores.length} ${scores.length === 1 ? 'hole' : 'holes'}. ${totals.strokes} ${totals.strokes === 1 ? 'stroke' : 'strokes'}, par ${totals.par}.`;
-    hints.textContent = complete ? 'Enter Save score · R New round · M Courses' : 'N Next hole · R Restart round · M Courses';
   } else if (screen === 'leaders') {
-    ['Overall', 'Ayrshire and the Links', 'Parkland', 'The Old Course'].forEach((label, i) => {
-      button(label, String(i), [12, 59, 102, 155][i], 147, [46, 42, 52, 74][i], 17);
-    });
-    button('Home menu', 'm', 12, 164, 55, 15);
+    button('Overall', '0');
+    courses.forEach((item) => button(item.title, String(item.id)));
+    button('Courses', 'm');
     const rows = ranking(entries, filter);
     status.textContent = rows.map((entry, i) => `${i + 1}. ${entry.name}, ${entry.strokes} strokes, ${toPar(difference(entry))}.`).join(' ');
-    hints.textContent = '0 Overall · 1–3 Course boards · M Home';
   } else {
-    hints.textContent = 'Enter Save score · Escape Back';
     nameInput.value = '';
     nameInput.setCustomValidity('');
     nameInput.focus();

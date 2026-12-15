@@ -36,5 +36,10 @@ recommended; `server.mjs` is only needed for local development.
 - **Enter** on the final scorecard opens name entry. The leaderboard ranks
   completed rounds against par. Player scores are saved in this browser.
 
+The buttons below the game cover course selection, scorecard navigation,
+name entry, and the leaderboard. During a round, use **Next hole**,
+**Restart round**, or **Courses** on the scorecard. After the ninth hole,
+use **Enter name** and **Save score**, or tap **New round** to play again.
+
 Run `node sync-assets.mjs` from this folder after changing the original
 assembly data. It regenerates `data.mjs` from the parent GolfGame folder.
