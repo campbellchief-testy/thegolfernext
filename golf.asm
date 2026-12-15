@@ -1494,21 +1494,21 @@ course_choices:
         dw course_links,links_title,course_park,park_title,course_old,old_title
 links_title:    db "AYRSHIRE AND THE LINKS",0
 park_title:     db "PARKLAND",0
-old_title:      db "THE OLD COURSE",0
+old_title:      db "ST ANDREWS LINKS",0
 menu_title:     db "CHOOSE A 9-HOLE COURSE",0
 menu_links:     db "1  AYRSHIRE AND THE LINKS",0
 menu_links_detail: db "LONG PAR 4S AND 5S / WATER AND BUNKERS",0
 menu_park:      db "2  PARKLAND",0
 menu_park_detail: db "PAR 3S AND 4S / HILLS AND VALLEYS",0
-menu_old:       db "3  THE OLD COURSE",0
-menu_old_detail: db "ST ANDREWS HOMAGE / BIG GREENS AND BUNKERS",0
+menu_old:       db "3  ST ANDREWS LINKS",0
+menu_old_detail: db "WIDE GREENS / BUNKERS AND WATER",0
 menu_leaderboard: db "L  LEADERBOARD",0
 pixel_masks:
         db $80,$40,$20,$10,8,4,2,1
 double_pixels:  db $00,$0c,$30,$3c,$c0,$cc,$f0,$fc
 rail_colours:   db $42,$46,$44,$45,$41,$43
 lie_inks:       db $44,$04,$46,$45,$41
-roll_drag:      db 13,24,44,5
+roll_drag:      db 18,32,44,5
 lie_labels:     dw fairway_label,rough_label,bunker_label,green_label
 fairway_label:  db "LIE FAIRWAY",0
 rough_label:    db "LIE ROUGH  ",0

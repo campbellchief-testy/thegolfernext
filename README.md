@@ -9,7 +9,7 @@ in Spectrum Next mode at 50 Hz. If the tape does not auto-start, type `LOAD ""`.
 
 - **1** starts **Ayrshire and the Links** (par 37), with longer holes, water and bunkers.
 - **2** starts **Parkland** (par 32), with downhill, uphill and valley holes.
-- **3** starts **The Old Course** (par 35), a St Andrews homage with large bunkers and wide greens.
+- **3** starts **St Andrews Links** (par 35), with large bunkers, wide greens, and water hazards on the first and ninth.
 - Hold **Space** to charge and release it to shoot. Pitching charges in two
   seconds and putting charges in three.
 - **O** aims left and **P** aims right. You can change aim while charging,

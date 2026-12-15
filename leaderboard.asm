@@ -396,13 +396,13 @@ leader_title:   db "LEADERBOARD / THIS SESSION",0
 leader_titles:  dw overall_title,links_title,park_title,old_title
 overall_title:  db "OVERALL",0
 leader_empty:   db "NO SAVED ROUNDS YET",0
-leader_filters: db "0 OVERALL   1 LINKS   2 PARKLAND   3 OLD COURSE",0
+leader_filters: db "0 OVERALL   1 LINKS   2 PARKLAND   3 ST ANDREWS",0
 leader_back:    db "M HOME",0
 leader_columns: db "RANK  NAME             SHOTS   +/-    COURSE",0
 leader_short_names: dw short_links,short_park,short_old
 short_links:    db "LINKS     "
 short_park:     db "PARKLAND  "
-short_old:      db "OLD COURSE"
+short_old:      db "ST ANDREWS"
 leader_row:     db " "
 row_rank:       db "1    "
 row_name:       defs leader_name_len,' '

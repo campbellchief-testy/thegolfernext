@@ -2,7 +2,7 @@ import { courses, heights, rivals, treeHeight, treeShape, bushShape } from './da
 
 export const lieNames = ['FAIRWAY', 'ROUGH', 'BUNKER', 'GREEN', 'WATER'];
 export const clubs = ['DRIVER', 'WEDGE', 'SAND WEDGE', 'PUTTER'];
-const drag = [13, 24, 44, 5];
+const drag = [18, 32, 44, 5];
 
 export function lieAt(hole, x) {
   return hole.spans.find(([start, end]) => x >= start && x < end)?.[2] ?? 0;

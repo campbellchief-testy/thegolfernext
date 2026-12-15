@@ -10,7 +10,7 @@ const nameInput = byId('player-name');
 const controls = byId('play-controls');
 const swing = byId('swing');
 const palette = ['#00ff00', '#00c000', '#ffff00', '#00ffff', '#0000ff'];
-const shortNames = ['LINKS', 'PARKLAND', 'OLD COURSE'];
+const shortNames = ['LINKS', 'PARKLAND', 'ST ANDREWS'];
 const spray = {
   water: [[[5, 10], [10, 10], [6, 9], [9, 9], [7, 8], [8, 8]],
     [[3, 8], [12, 8], [4, 7], [11, 7], [6, 5], [9, 5], [7, 6], [8, 6]],

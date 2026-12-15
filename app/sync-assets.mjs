@@ -14,7 +14,7 @@ const heights = Object.fromEntries(
 const names = [
   ['links', 'AYRSHIRE AND THE LINKS', 'LONG PAR 4S AND 5S / WATER AND BUNKERS'],
   ['park', 'PARKLAND', 'PAR 3S AND 4S / HILLS AND VALLEYS'],
-  ['old', 'THE OLD COURSE', 'ST ANDREWS HOMAGE / BIG GREENS AND BUNKERS'],
+  ['old', 'ST ANDREWS LINKS', 'WIDE GREENS / BUNKERS AND WATER'],
 ];
 const courses = names.map(([id, title, detail], i) => {
   const body = coursesSource.split(`course_${id}:\n`)[1].split(/^\w+:/m)[0];
