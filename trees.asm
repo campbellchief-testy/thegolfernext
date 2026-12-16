@@ -113,6 +113,7 @@ drop_from_tree:
         ld (velocity_y),hl
         ret
 
+        if classic_ula=0
 draw_trees:
         call hide_foliage
         ld a,(tree_positions)
@@ -211,6 +212,7 @@ upload_plant_pixel:
         or c
         jr nz,upload_plant_pixel
         ret
+        endif
 
 tree_shape:
         db 1,1,2,2,3,3,4,4,4,4,3,3,2,0

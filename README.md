@@ -51,6 +51,9 @@ in Spectrum Next mode at 50 Hz. If the tape does not auto-start, type `LOAD ""`.
 
 Run `make` with `z80asm` and Node.js installed to rebuild the tape image.
 
+For an original ZX Spectrum 48K or 128K, use the
+[classic Spectrum build](zxspectrum/README.md).
+
 Run `node app/server.mjs` from this folder to play the local web version at
 [localhost:4173](http://127.0.0.1:4173/).
 

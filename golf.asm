@@ -1,4 +1,4 @@
-; The Golfer Next - three nine-hole courses for the Spectrum Next in 50 Hz mode.
+; Shared game core for both Spectrum targets. Build from the target entry file.
         org $8000
 
 holes_per_round: equ 9
@@ -8,7 +8,9 @@ lie_bunker:     equ 2
 lie_green:      equ 3
 lie_water:      equ 4
 start:
+        if classic_ula=0
         call init_sprites
+        endif
         call seed_leaderboards
         xor a
         out ($fe),a
@@ -156,6 +158,14 @@ wait_restart_release:
         jr frame
 
 clear_display:
+        if classic_ula
+        push af
+        xor a
+        ld (ula_ball_visible),a
+        ld (ula_effect_visible),a
+        ld (effect_timer),a
+        pop af
+        endif
         push af
         xor a
         ld hl,$4000
@@ -182,6 +192,9 @@ frame:
         ld a,(state)
         or a
         jr z,ready
+        if classic_ula
+        call ula_erase_ball
+        endif
         call move_ball
         call draw_ball
         jr frame
@@ -790,6 +803,7 @@ paint_lie:
         ld (hl),d
         ret
 
+        if classic_ula=0
 init_sprites:
         ld bc,$303b
         xor a
@@ -863,6 +877,7 @@ draw_ball:
 show_ball:
         out ($57),a
         ret
+        endif
 
 toggle_pixel:
         call pixel_address
@@ -1147,6 +1162,7 @@ next_pressed:
         ld (hole_index),a
         jp load_hole
 
+        if classic_ula=0
 hide_flag:
         ld bc,$303b
         ld a,1
@@ -1157,6 +1173,7 @@ hide_flag:
         out ($57),a
         out ($57),a          ; Hide the flag sprite.
         ret
+        endif
 
 draw_scorecard:
         call hide_flag
@@ -1520,7 +1537,11 @@ paint_meter:
         ret
 
         include "clubs.asm"
+        if classic_ula
+        include "zxspectrum/ula.asm"
+        else
         include "hazards.asm"
+        endif
         include "trees.asm"
         include "foliage.asm"
         include "leaderboard.asm"
@@ -1607,6 +1628,7 @@ compact_font:
 clear_px:       equ $e3
 white_px:       equ $ff
 red_px:         equ $e0
+        if classic_ula=0
 ball_pattern:
         db clear_px,white_px,white_px,white_px
         defs 12,clear_px
@@ -1655,6 +1677,7 @@ flag_pattern:
         defs 15,clear_px
         db white_px
         defs 15,clear_px
+        endif
 
 ball_x:         dw 0
 ball_y:         dw 0
