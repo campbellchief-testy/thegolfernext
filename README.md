@@ -57,6 +57,10 @@ For an original ZX Spectrum 48K or 128K, use the
 Run `node app/server.mjs` from this folder to play the local web version at
 [localhost:4173](http://127.0.0.1:4173/).
 
+The same web game can be bundled into standalone iOS and Android apps without
+loading the deployed site. See [`mobile/README.md`](mobile/README.md) for the
+Capacitor build and run instructions.
+
 To publish the web version at `https://lukesplace.online/golf/`, follow the
 [VPS deployment guide](app/deploy/README.md). It includes Nginx and Apache
 configuration snippets.
