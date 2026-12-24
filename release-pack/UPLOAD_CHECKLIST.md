@@ -27,10 +27,9 @@
 - Title: **The Golfer Next**
 - Short description: copy from `ITCH_PAGE_COPY.md`
 - Classification: downloadable game / sports / single-player
-- Upload `game-files/golfer-next.tap` and label it **ZX Spectrum Next edition**.
-- Upload `game-files/golfer-48k-128k.tap` and label it **Native ZX Spectrum 48K/128K edition**.
-- Optionally upload `game-files/golfer-48k-128k.bin` as an advanced raw binary. State that it must be loaded and executed at `$8000` and that ordinary players should choose the `.tap` file.
-- Include or link the instructions from `DOWNLOAD_AND_INSTALL.md` on the itch.io page, and keep `game-files/README.txt` beside the downloadable files.
+- Upload the game ZIP containing `golfer-next.nex`, both tape images and the native raw binary.
+- In the download instructions, highlight `golfer-next.nex` for direct launch on the Spectrum Next and `golfer-48k-128k.tap` for original Spectrums. The raw binary loads and runs at `$8000`.
+- Use `DOWNLOAD_AND_INSTALL.md` for the itch.io download instructions.
 - Keep the page private or draft until the cover, screenshots, downloads and instructions have all been checked in the itch.io preview.
 
 ## Accuracy and disclosure

@@ -49,9 +49,11 @@ The download also includes a native edition for original ZX Spectrum 48K and 128
 
 ## How to play
 
-Download and extract the release ZIP, then open its `game-files` folder. No conventional installation is required: choose the appropriate `.tap` file and load it into your machine or emulator.
+Download and extract the release ZIP, then choose the file for your machine or emulator.
 
 ### ZX Spectrum Next edition
+
+Copy `golfer-next.nex` to your NextZXOS SD card and select it in the Browser, or open it in an emulator that supports NEX files.
 
 Open `golfer-next.tap` in 48K BASIC on a Spectrum Next or a compatible emulator running in Spectrum Next mode at 50 Hz. If it does not auto-start, type `LOAD ""`.
 
@@ -59,9 +61,7 @@ Open `golfer-next.tap` in 48K BASIC on a Spectrum Next or a compatible emulator 
 
 Open `golfer-48k-128k.tap` on an original machine or compatible emulator. On a 128K Spectrum, select **48 BASIC**, type `LOAD ""`, then start the tape.
 
-The download can also include `golfer-48k-128k.bin` for advanced emulator, debugger and development use. Load the raw machine code at address `$8000` (32768) and start execution at `$8000` after booting 48 BASIC. Most players should use the `.tap` version.
-
-Complete emulator, real-hardware and troubleshooting instructions are included in `DOWNLOAD_AND_INSTALL.md` and in the `README.txt` packaged beside the game files.
+The download also includes `golfer-48k-128k.bin` for advanced emulator, debugger and development use. Load the raw machine code at address `$8000` (32768) and start execution at `$8000` after booting 48 BASIC. Most players should use the `.tap` version.
 
 ## Tips from the clubhouse
 
@@ -73,10 +73,10 @@ Complete emulator, real-hardware and troubleshooting instructions are included i
 
 ## Game files
 
+- `golfer-next.nex` — standalone ZX Spectrum Next executable
 - `golfer-next.tap` — ZX Spectrum Next tape image
 - `golfer-48k-128k.tap` — native ZX Spectrum 48K/128K tape image
 - `golfer-48k-128k.bin` — raw native machine-code binary for direct loading at `$8000`
-- Playing instructions
 
 ## Suggested itch.io metadata
 

@@ -1,5 +1,10 @@
 node_modules/
 mobile/www/
+/golf.bin
+/golf-nex.bin
+/next.o
+/next-nex.o
+/zxspectrum/golf.o
 
 # Native build products and machine-local settings
 android/.gradle/

@@ -1,6 +1,28 @@
 ; Shared game core for both Spectrum targets. Build from the target entry file.
         org $8000
 
+        if nex_build
+; NEX starts without the BASIC loader's interrupt setup. Install a private
+; frame interrupt so HALT-based input and physics can run without the ROM ISR.
+; The NEX loader maps RAM bank 0 at $C000 and sets SP to $FFFE.
+        di
+        ld hl,$fbfb
+        ld (hl),$fb           ; EI
+        inc hl
+        ld (hl),$ed           ; RETI
+        inc hl
+        ld (hl),$4d
+        ld hl,$fc00
+        ld de,$fc01
+        ld bc,256
+        ld (hl),$fb
+        ldir                 ; All 257 bytes vector to $FBFB.
+        ld a,$fc
+        ld i,a
+        im 2
+        ei
+        endif
+
 holes_per_round: equ 9
 lie_fairway:    equ 0
 lie_rough:      equ 1

@@ -1,20 +1,22 @@
 # Download and installation
 
-The Golfer Next does not need a conventional installer. Download the release ZIP, extract it, then load the correct tape image for your machine or emulator.
+Download and extract the release ZIP, then open the executable or tape image for your machine or emulator.
 
 ## 1. Download and extract
 
 1. Download `The-Golfer-Next-Itch-Release-Pack.zip` from the itch.io page.
 2. Extract the ZIP to a folder on your computer.
-3. Open the extracted `release-pack/game-files/` folder.
-4. Choose the file for your machine:
+3. Choose a file from the extracted folder:
+   - `golfer-next.nex` — standalone ZX Spectrum Next executable
    - `golfer-next.tap` — ZX Spectrum Next
    - `golfer-48k-128k.tap` — original ZX Spectrum 48K or 128K
    - `golfer-48k-128k.bin` — advanced direct loading only
 
-For normal play, use one of the `.tap` files.
+Use the `.nex` on a Spectrum Next with NextZXOS, or the matching `.tap` for tape loading.
 
 ## ZX Spectrum Next
+
+Copy `golfer-next.nex` to your NextZXOS SD card and select it in the NextZXOS Browser. In an emulator that supports NEX loading, open it directly. On a 50 Hz setup the game runs at its intended speed. The steps below cover the tape edition.
 
 ### Emulator
 

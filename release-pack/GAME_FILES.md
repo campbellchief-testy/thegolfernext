@@ -1,13 +1,18 @@
 # Game-file manifest
 
-These playable files are included in `release-pack/game-files/` and in `The-Golfer-Next-Itch-Release-Pack.zip`.
+The four game files are staged in `release-pack/game-files/` and appear at the root of `The-Golfer-Next-Itch-Release-Pack.zip`.
 
-| Packaged file | Edition / purpose | Size | SHA-256 |
+| ZIP entry | Edition / purpose | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| `game-files/golfer-next.tap` | ZX Spectrum Next tape image | 10,372 bytes | `0eaeaec093936bcb30ec1ab85a504783afebfe1d6aa343a6bacf89303e46a074` |
-| `game-files/golfer-48k-128k.tap` | Native ZX Spectrum 48K/128K tape image | 8,247 bytes | `60c94d962aa12a5a77a612003f885f64883645c071de7ba5f060d452127d4038` |
-| `game-files/golfer-48k-128k.bin` | Native raw machine-code binary | 8,153 bytes | `d843427521a348bbfc1b3c94f1eb5b0bfaebb70a2dbc4adc085f6a7e4607b520` |
-| `game-files/README.txt` | Plain-text download and loading guide | 1,388 bytes | `73df8d5b6a733ecd854227f98ae8a82aed8209e2371cc74140c0af69ec2c6810` |
+| `golfer-next.nex` | Standalone ZX Spectrum Next executable | 16,896 bytes | `5a9546263625988e134eb63214c8a208b53f4519759bff412a96c5b44b3a3c9f` |
+| `golfer-next.tap` | ZX Spectrum Next tape image | 10,372 bytes | `0eaeaec093936bcb30ec1ab85a504783afebfe1d6aa343a6bacf89303e46a074` |
+| `golfer-48k-128k.tap` | Native ZX Spectrum 48K/128K tape image | 8,247 bytes | `60c94d962aa12a5a77a612003f885f64883645c071de7ba5f060d452127d4038` |
+| `golfer-48k-128k.bin` | Native raw machine-code binary | 8,153 bytes | `d843427521a348bbfc1b3c94f1eb5b0bfaebb70a2dbc4adc085f6a7e4607b520` |
+
+## ZX Spectrum Next executable
+
+- **Suggested itch.io label:** The Golfer Next — ZX Spectrum Next executable
+- **Instructions:** Select `golfer-next.nex` in the NextZXOS Browser, or open it directly in a compatible emulator.
 
 ## ZX Spectrum Next tape
 

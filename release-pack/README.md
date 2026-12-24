@@ -13,6 +13,7 @@ This folder contains the finished promotional materials for the itch.io page.
 - `SCREENSHOT_LABELS.md` — labels, captions and suggested alt text
 - `UPLOAD_CHECKLIST.md` — theme colours and publication checklist
 - `ARTWORK_PROMPTS.md` — the final image-generation prompt set and reference policy
+- `game-files/golfer-next.nex` — standalone ZX Spectrum Next executable
 - `game-files/golfer-next.tap` — playable ZX Spectrum Next edition
 - `game-files/golfer-48k-128k.tap` — playable native ZX Spectrum 48K/128K edition
 - `game-files/golfer-48k-128k.bin` — native raw binary for advanced direct loading
@@ -23,5 +24,5 @@ This folder contains the finished promotional materials for the itch.io page.
 
 The `*-master.png` files in `artwork/` are the full-resolution generated artwork sources. The three `itch-*` files are the correctly sized delivery versions.
 
-The ZIP contains both the promotional materials and the three playable game files. They can be extracted from `game-files/` and uploaded to itch.io individually.
+The download ZIP contains the four game files at its root. Upload it as the game download and use the artwork and page copy in this folder to set up the listing.
 
