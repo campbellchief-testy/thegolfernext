@@ -4,7 +4,9 @@ A side-on golf game with three original nine-hole courses for the ZX Spectrum Ne
 runtime is Z80 assembly. The HUD uses The Gaffer Next's compact dashboard font,
 and the ball and flag use Spectrum Next hardware sprites.
 
-Open `golfer-next.tap` in 48K BASIC on a Spectrum Next or an emulator running
+Launch `golfer-next.nex` from the NextZXOS Browser on a Spectrum Next, or
+open it in an emulator that supports NEX files. For tape loading, open
+`golfer-next.tap` in 48K BASIC on a Spectrum Next or an emulator running
 in Spectrum Next mode at 50 Hz. If the tape does not auto-start, type `LOAD ""`.
 
 - **1** starts **Ayrshire and the Links** (par 37), with longer holes, water and bunkers.
@@ -49,13 +51,19 @@ in Spectrum Next mode at 50 Hz. If the tape does not auto-start, type `LOAD ""`.
   The tables start with fictional Spectrum rivals. Your entries stay in
   memory until the tape is reloaded or the machine resets.
 
-Run `make` with `z80asm` and Node.js installed to rebuild the tape image.
+Run `make` with `z80asm` and Node.js installed to rebuild the Next tape and
+executable. Run `make nex` to build just the executable. With z88dk, use
+`make nex ASSEMBLER=z88dk-z80asm`.
 
 For an original ZX Spectrum 48K or 128K, use the
 [classic Spectrum build](zxspectrum/README.md).
 
 Run `node app/server.mjs` from this folder to play the local web version at
 [localhost:4173](http://127.0.0.1:4173/).
+
+The same web game can be bundled into standalone iOS and Android apps without
+loading the deployed site. See [`mobile/README.md`](mobile/README.md) for the
+Capacitor build and run instructions.
 
 To publish the web version at `https://lukesplace.online/golf/`, follow the
 [VPS deployment guide](app/deploy/README.md). It includes Nginx and Apache

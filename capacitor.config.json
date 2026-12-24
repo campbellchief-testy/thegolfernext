@@ -1,0 +1,9 @@
+{
+  "appId": "online.lukesplace.thegolfernext",
+  "appName": "The Golfer Next",
+  "webDir": "mobile/www",
+  "backgroundColor": "#101013",
+  "server": {
+    "androidScheme": "https"
+  }
+}
